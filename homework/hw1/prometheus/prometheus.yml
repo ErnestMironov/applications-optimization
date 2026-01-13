@@ -1,0 +1,36 @@
+# Prometheus configuration for HW1 Performance Metrics Application
+
+global:
+  scrape_interval: 15s  # Scrape targets every 15 seconds
+  evaluation_interval: 15s  # Evaluate rules every 15 seconds
+  external_labels:
+    cluster: 'hw1-performance'
+    environment: 'development'
+
+# Alertmanager configuration (optional, can be added later)
+# alerting:
+#   alertmanagers:
+#     - static_configs:
+#         - targets:
+
+# Load rules once and periodically evaluate them (optional)
+# rule_files:
+#   - "alert_rules.yml"
+
+# Scrape configurations
+scrape_configs:
+  # Scrape metrics from the Spring Boot application
+  - job_name: 'hw1-performance-metrics'
+    metrics_path: '/actuator/prometheus'
+    scrape_interval: 5s  # More frequent scraping for performance testing
+    static_configs:
+      # For Docker Compose setup (when app runs on host)
+      - targets: ['host.docker.internal:8080']
+        labels:
+          application: 'hw1-performance-metrics'
+          instance: 'hw1-app-1'
+      # For local development (when app runs locally, not in Docker)
+      - targets: ['localhost:8080']
+        labels:
+          application: 'hw1-performance-metrics'
+          instance: 'hw1-app-local'

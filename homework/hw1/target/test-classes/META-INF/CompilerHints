@@ -1,0 +1,12 @@
+dontinline,*.*_all_jmhStub
+dontinline,*.*_avgt_jmhStub
+dontinline,*.*_sample_jmhStub
+dontinline,*.*_ss_jmhStub
+dontinline,*.*_thrpt_jmhStub
+inline,com/performance/benchmark/MapBenchmark.concurrentHashMapContainsKey
+inline,com/performance/benchmark/MapBenchmark.concurrentHashMapGet
+inline,com/performance/benchmark/MapBenchmark.concurrentHashMapPut
+inline,com/performance/benchmark/MapBenchmark.setup
+inline,com/performance/benchmark/MapBenchmark.synchronizedMapContainsKey
+inline,com/performance/benchmark/MapBenchmark.synchronizedMapGet
+inline,com/performance/benchmark/MapBenchmark.synchronizedMapPut
